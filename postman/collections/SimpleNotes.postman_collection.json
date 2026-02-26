@@ -23,7 +23,102 @@
           ]
         }
       },
-      "response": []
+      "response": [
+        {
+          "id": "6c6380f2-ae21-4fdd-b45f-dd0fca72e2ff",
+          "name": "Success get all notes",
+          "originalRequest": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjQ1LCJpYXQiOjE3MzgwMzg3ODYsImV4cCI6MTczODEyNTE4Nn0.sG0TWXLpGBiRoR_eB1Rwc-W8V4Fc3dsSGhmDAIn93bk"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}notes",
+              "host": [
+                "{{baseUrl}}notes"
+              ]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "Transfer-Encoding",
+              "value": "chunked"
+            },
+            {
+              "key": "Date",
+              "value": "Thu, 26 Feb 2026 21:21:01 GMT"
+            },
+            {
+              "key": "Keep-Alive",
+              "value": "timeout=60"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            }
+          ],
+          "cookie": [],
+          "responseTime": "2026-02-26T21:21:35.089Z",
+          "body": "{\n    \"requestId\": \"517842df-45d4-42d6-b24d-06cf450d9af4\",\n    \"success\": true,\n    \"message\": \"Successfully retrieved notes\",\n    \"data\": [\n        {\n            \"id\": \"04c81c28-b3bc-4a3c-8e5d-460ab37573c8\",\n            \"title\": \"Note 1\",\n            \"content\": \"Description note 1\",\n            \"createdAt\": \"2026-02-26T20:46:34.922+00:00\",\n            \"updatedAt\": null\n        }\n    ]\n}"
+        },
+        {
+          "id": "a149644f-e332-4db1-80c1-f3a82ae772ee",
+          "name": "Success, but the result is empty",
+          "originalRequest": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjQ1LCJpYXQiOjE3MzgwMzg3ODYsImV4cCI6MTczODEyNTE4Nn0.sG0TWXLpGBiRoR_eB1Rwc-W8V4Fc3dsSGhmDAIn93bk"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}notes",
+              "host": [
+                "{{baseUrl}}notes"
+              ]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "Transfer-Encoding",
+              "value": "chunked"
+            },
+            {
+              "key": "Date",
+              "value": "Thu, 26 Feb 2026 21:22:28 GMT"
+            },
+            {
+              "key": "Keep-Alive",
+              "value": "timeout=60"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            }
+          ],
+          "cookie": [],
+          "responseTime": "2026-02-26T21:24:07.475Z",
+          "body": "{\n    \"requestId\": \"f362193f-23bb-482f-b4dc-be99d298fdbd\",\n    \"success\": true,\n    \"message\": \"Successfully retrieved notes\",\n    \"data\": []\n}"
+        }
+      ]
     },
     {
       "name": "Get note by id",
@@ -46,7 +141,58 @@
           ]
         }
       },
-      "response": []
+      "response": [
+        {
+          "id": "388d1dce-a02a-4736-9bd8-7c5fada381c6",
+          "name": "Error not found note with given id",
+          "originalRequest": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjQ1LCJpYXQiOjE3MzgwMzg3ODYsImV4cCI6MTczODEyNTE4Nn0.sG0TWXLpGBiRoR_eB1Rwc-W8V4Fc3dsSGhmDAIn93bk"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}notes/{{id}}",
+              "host": [
+                "{{baseUrl}}notes"
+              ],
+              "path": [
+                "{{id}}"
+              ]
+            }
+          },
+          "status": "Not Found",
+          "code": 404,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "Transfer-Encoding",
+              "value": "chunked"
+            },
+            {
+              "key": "Date",
+              "value": "Thu, 26 Feb 2026 16:31:01 GMT"
+            },
+            {
+              "key": "Keep-Alive",
+              "value": "timeout=60"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            }
+          ],
+          "cookie": [],
+          "responseTime": "2026-02-26T21:11:10.055Z",
+          "body": "{\n    \"requestId\": \"7d9d6a02-3b88-42c3-b3bc-210342e245d4\",\n    \"success\": false,\n    \"message\": \"Note with id f89ad981-30e7-47fe-97b5-2e6bbec4ba04 not found\",\n    \"data\": null\n}"
+        }
+      ]
     },
     {
       "name": "Create note",
@@ -75,7 +221,223 @@
           ]
         }
       },
-      "response": []
+      "response": [
+        {
+          "id": "8fe28406-735a-4b98-9ab9-670037f65783",
+          "name": "Error wrong endpoint",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjQ1LCJpYXQiOjE3MzgwMzg3ODYsImV4cCI6MTczODEyNTE4Nn0.sG0TWXLpGBiRoR_eB1Rwc-W8V4Fc3dsSGhmDAIn93bk"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"title\": \"Note 1\",\n    \"content\": \"Description note 1\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}notes/{{id}}",
+              "host": [
+                "{{baseUrl}}notes"
+              ],
+              "path": [
+                "{{id}}"
+              ]
+            }
+          },
+          "status": "Internal Server Error",
+          "code": 500,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "Transfer-Encoding",
+              "value": "chunked"
+            },
+            {
+              "key": "Date",
+              "value": "Thu, 26 Feb 2026 20:47:17 GMT"
+            },
+            {
+              "key": "Connection",
+              "value": "close"
+            }
+          ],
+          "cookie": [],
+          "responseTime": "2026-02-26T20:47:23.916Z",
+          "body": "{\n    \"requestId\": \"63148545-548f-4199-a232-02f9eb158e6d\",\n    \"success\": false,\n    \"message\": \"Internal server error\",\n    \"data\": null\n}"
+        },
+        {
+          "id": "0f95ee13-3380-4014-9784-087355ae6b33",
+          "name": "Error no title",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjQ1LCJpYXQiOjE3MzgwMzg3ODYsImV4cCI6MTczODEyNTE4Nn0.sG0TWXLpGBiRoR_eB1Rwc-W8V4Fc3dsSGhmDAIn93bk"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"content\": \"Description note 1\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}notes",
+              "host": [
+                "{{baseUrl}}notes"
+              ]
+            }
+          },
+          "status": "Bad Request",
+          "code": 400,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "Transfer-Encoding",
+              "value": "chunked"
+            },
+            {
+              "key": "Date",
+              "value": "Thu, 26 Feb 2026 20:45:11 GMT"
+            },
+            {
+              "key": "Connection",
+              "value": "close"
+            }
+          ],
+          "cookie": [],
+          "responseTime": "2026-02-26T20:45:24.988Z",
+          "body": "{\n    \"requestId\": \"bd47227a-f09e-428f-9c5e-141d0e5f7576\",\n    \"success\": false,\n    \"message\": \"Validation failed\",\n    \"data\": {\n        \"title\": \"Title tidak boleh kosong\"\n    }\n}"
+        },
+        {
+          "id": "4d173fdc-570f-4066-bc0a-a2ba54c5ed8a",
+          "name": "Error title under 3 character",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjQ1LCJpYXQiOjE3MzgwMzg3ODYsImV4cCI6MTczODEyNTE4Nn0.sG0TWXLpGBiRoR_eB1Rwc-W8V4Fc3dsSGhmDAIn93bk"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"title\": \"No\",\n    \"content\": \"Description note 1\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}notes",
+              "host": [
+                "{{baseUrl}}notes"
+              ]
+            }
+          },
+          "status": "Bad Request",
+          "code": 400,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "Transfer-Encoding",
+              "value": "chunked"
+            },
+            {
+              "key": "Date",
+              "value": "Thu, 26 Feb 2026 20:45:59 GMT"
+            },
+            {
+              "key": "Connection",
+              "value": "close"
+            }
+          ],
+          "cookie": [],
+          "responseTime": "2026-02-26T20:46:01.632Z",
+          "body": "{\n    \"requestId\": \"dcbe1d1e-a229-4c9e-826b-4dc8564834cb\",\n    \"success\": false,\n    \"message\": \"Validation failed\",\n    \"data\": {\n        \"title\": \"Title harus antara 3-100 karakter\"\n    }\n}"
+        },
+        {
+          "id": "79a3718a-fb53-4107-942e-b480ecf46aff",
+          "name": "Success create",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjQ1LCJpYXQiOjE3MzgwMzg3ODYsImV4cCI6MTczODEyNTE4Nn0.sG0TWXLpGBiRoR_eB1Rwc-W8V4Fc3dsSGhmDAIn93bk"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"title\": \"Note 1\",\n    \"content\": \"Description note 1\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}notes",
+              "host": [
+                "{{baseUrl}}notes"
+              ]
+            }
+          },
+          "status": "Created",
+          "code": 201,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "Transfer-Encoding",
+              "value": "chunked"
+            },
+            {
+              "key": "Date",
+              "value": "Thu, 26 Feb 2026 20:46:34 GMT"
+            },
+            {
+              "key": "Keep-Alive",
+              "value": "timeout=60"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            }
+          ],
+          "cookie": [],
+          "responseTime": "2026-02-26T20:46:37.203Z",
+          "body": "{\n    \"requestId\": \"9eb8c8a5-97ca-4aa4-b31c-cc51fb8f212f\",\n    \"success\": true,\n    \"message\": \"Successfully created note\",\n    \"data\": {\n        \"id\": \"04c81c28-b3bc-4a3c-8e5d-460ab37573c8\",\n        \"title\": \"Note 1\",\n        \"content\": \"Description note 1\",\n        \"createdAt\": \"2026-02-26T20:46:34.922+00:00\",\n        \"updatedAt\": null\n    }\n}"
+        }
+      ]
     },
     {
       "name": "Update note by id",
@@ -90,7 +452,7 @@
         ],
         "body": {
           "mode": "raw",
-          "raw": "{\n    \"title\": \"Note 1 Update\",\n    \"content\": \"Description note 1\"\n}",
+          "raw": "{\n    \"title\": \"Note 2\",\n    \"content\": \"Description note 2\"\n}",
           "options": {
             "raw": {
               "language": "json"
@@ -107,7 +469,291 @@
           ]
         }
       },
-      "response": []
+      "response": [
+        {
+          "id": "8f1bf7c7-53c5-40c8-b25d-c246caca22a0",
+          "name": "Error not found note with given id",
+          "originalRequest": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjQ1LCJpYXQiOjE3MzgwMzg3ODYsImV4cCI6MTczODEyNTE4Nn0.sG0TWXLpGBiRoR_eB1Rwc-W8V4Fc3dsSGhmDAIn93bk"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"title\": \"Note 2\",\n    \"content\": \"Description note 2\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}notes/{{id}}",
+              "host": [
+                "{{baseUrl}}notes"
+              ],
+              "path": [
+                "{{id}}"
+              ]
+            }
+          },
+          "status": "Not Found",
+          "code": 404,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "Transfer-Encoding",
+              "value": "chunked"
+            },
+            {
+              "key": "Date",
+              "value": "Thu, 26 Feb 2026 20:53:40 GMT"
+            },
+            {
+              "key": "Keep-Alive",
+              "value": "timeout=60"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            }
+          ],
+          "cookie": [],
+          "responseTime": "2026-02-26T20:53:44.014Z",
+          "body": "{\n    \"requestId\": \"301231e3-3023-4a5e-8abf-adf31bd67b46\",\n    \"success\": false,\n    \"message\": \"Note with id 4b5a59a7-6275-4362-b025-593297b3a71f not found\",\n    \"data\": null\n}"
+        },
+        {
+          "id": "82b64aaf-689d-4498-93b2-ec123f27d786",
+          "name": "Error no title",
+          "originalRequest": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjQ1LCJpYXQiOjE3MzgwMzg3ODYsImV4cCI6MTczODEyNTE4Nn0.sG0TWXLpGBiRoR_eB1Rwc-W8V4Fc3dsSGhmDAIn93bk"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"content\": \"Description note 2\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}notes/{{id}}",
+              "host": [
+                "{{baseUrl}}notes"
+              ],
+              "path": [
+                "{{id}}"
+              ]
+            }
+          },
+          "status": "Bad Request",
+          "code": 400,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "Transfer-Encoding",
+              "value": "chunked"
+            },
+            {
+              "key": "Date",
+              "value": "Thu, 26 Feb 2026 20:51:14 GMT"
+            },
+            {
+              "key": "Connection",
+              "value": "close"
+            }
+          ],
+          "cookie": [],
+          "responseTime": "2026-02-26T20:51:19.739Z",
+          "body": "{\n    \"requestId\": \"d0f4d868-562b-4fca-a8f9-677f8fa9035b\",\n    \"success\": false,\n    \"message\": \"Validation failed\",\n    \"data\": {\n        \"title\": \"Title tidak boleh kosong\"\n    }\n}"
+        },
+        {
+          "id": "6ed04d3d-80d2-4a02-a29c-ed582b459a23",
+          "name": "Error title under 3 character",
+          "originalRequest": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjQ1LCJpYXQiOjE3MzgwMzg3ODYsImV4cCI6MTczODEyNTE4Nn0.sG0TWXLpGBiRoR_eB1Rwc-W8V4Fc3dsSGhmDAIn93bk"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"title\": \"No\",\n    \"content\": \"Description note 2\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}notes/{{id}}",
+              "host": [
+                "{{baseUrl}}notes"
+              ],
+              "path": [
+                "{{id}}"
+              ]
+            }
+          },
+          "status": "Bad Request",
+          "code": 400,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "Transfer-Encoding",
+              "value": "chunked"
+            },
+            {
+              "key": "Date",
+              "value": "Thu, 26 Feb 2026 20:51:53 GMT"
+            },
+            {
+              "key": "Connection",
+              "value": "close"
+            }
+          ],
+          "cookie": [],
+          "responseTime": "2026-02-26T20:51:55.856Z",
+          "body": "{\n    \"requestId\": \"46a609f6-2bf3-4674-8c2f-0688788d926e\",\n    \"success\": false,\n    \"message\": \"Validation failed\",\n    \"data\": {\n        \"title\": \"Title harus antara 3-100 karakter\"\n    }\n}"
+        },
+        {
+          "id": "3d55900b-3007-4672-adf1-91ed98d029ef",
+          "name": "Error no content",
+          "originalRequest": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjQ1LCJpYXQiOjE3MzgwMzg3ODYsImV4cCI6MTczODEyNTE4Nn0.sG0TWXLpGBiRoR_eB1Rwc-W8V4Fc3dsSGhmDAIn93bk"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"title\": \"Note 2\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}notes/{{id}}",
+              "host": [
+                "{{baseUrl}}notes"
+              ],
+              "path": [
+                "{{id}}"
+              ]
+            }
+          },
+          "status": "Bad Request",
+          "code": 400,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "Transfer-Encoding",
+              "value": "chunked"
+            },
+            {
+              "key": "Date",
+              "value": "Thu, 26 Feb 2026 20:52:16 GMT"
+            },
+            {
+              "key": "Connection",
+              "value": "close"
+            }
+          ],
+          "cookie": [],
+          "responseTime": "2026-02-26T20:52:19.515Z",
+          "body": "{\n    \"requestId\": \"a11d32e3-6e55-4193-b116-2f80ab0d8322\",\n    \"success\": false,\n    \"message\": \"Validation failed\",\n    \"data\": {\n        \"content\": \"Content tidak boleh kosong\"\n    }\n}"
+        },
+        {
+          "id": "5ab4b5f5-cca4-4a78-8e6e-33d8a574d11a",
+          "name": "Success update",
+          "originalRequest": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjQ1LCJpYXQiOjE3MzgwMzg3ODYsImV4cCI6MTczODEyNTE4Nn0.sG0TWXLpGBiRoR_eB1Rwc-W8V4Fc3dsSGhmDAIn93bk"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"title\": \"Note 2\",\n    \"content\": \"Description note 2\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}notes/{{id}}",
+              "host": [
+                "{{baseUrl}}notes"
+              ],
+              "path": [
+                "{{id}}"
+              ]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "Transfer-Encoding",
+              "value": "chunked"
+            },
+            {
+              "key": "Date",
+              "value": "Thu, 26 Feb 2026 20:50:42 GMT"
+            },
+            {
+              "key": "Keep-Alive",
+              "value": "timeout=60"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            }
+          ],
+          "cookie": [],
+          "responseTime": "2026-02-26T20:50:47.920Z",
+          "body": "{\n    \"requestId\": \"54811e2b-81e4-49dd-8593-324f2af6d220\",\n    \"success\": true,\n    \"message\": \"Successfully updated note\",\n    \"data\": {\n        \"id\": \"4b5a59a7-6275-4362-b025-593297b3a71e\",\n        \"title\": \"Note 2\",\n        \"content\": \"Description note 2\",\n        \"createdAt\": \"2026-02-26T20:48:03.234+00:00\",\n        \"updatedAt\": \"2026-02-26T20:50:42.799+00:00\"\n    }\n}"
+        }
+      ]
     },
     {
       "name": "Delete note by id",
@@ -130,7 +776,108 @@
           ]
         }
       },
-      "response": []
+      "response": [
+        {
+          "id": "0e53ae6e-9d5f-4dbb-86ca-995660cd3ea3",
+          "name": "Error not found note with given id",
+          "originalRequest": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjQ1LCJpYXQiOjE3MzgwMzg3ODYsImV4cCI6MTczODEyNTE4Nn0.sG0TWXLpGBiRoR_eB1Rwc-W8V4Fc3dsSGhmDAIn93bk"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}notes/{{id}}",
+              "host": [
+                "{{baseUrl}}notes"
+              ],
+              "path": [
+                "{{id}}"
+              ]
+            }
+          },
+          "status": "Not Found",
+          "code": 404,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "Transfer-Encoding",
+              "value": "chunked"
+            },
+            {
+              "key": "Date",
+              "value": "Thu, 26 Feb 2026 20:55:12 GMT"
+            },
+            {
+              "key": "Keep-Alive",
+              "value": "timeout=60"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            }
+          ],
+          "cookie": [],
+          "responseTime": "2026-02-26T20:55:16.512Z",
+          "body": "{\n    \"requestId\": \"2ee7c37e-5877-465c-90f5-f8a06bdf84c0\",\n    \"success\": false,\n    \"message\": \"Note with id 4b5a59a7-6275-4362-b025-593297b3a71f not found\",\n    \"data\": null\n}"
+        },
+        {
+          "id": "a5c27de3-2993-481d-b7b8-3b24fcc688ec",
+          "name": "Success delete",
+          "originalRequest": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjQ1LCJpYXQiOjE3MzgwMzg3ODYsImV4cCI6MTczODEyNTE4Nn0.sG0TWXLpGBiRoR_eB1Rwc-W8V4Fc3dsSGhmDAIn93bk"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}notes/{{id}}",
+              "host": [
+                "{{baseUrl}}notes"
+              ],
+              "path": [
+                "{{id}}"
+              ]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "Transfer-Encoding",
+              "value": "chunked"
+            },
+            {
+              "key": "Date",
+              "value": "Thu, 26 Feb 2026 20:56:30 GMT"
+            },
+            {
+              "key": "Keep-Alive",
+              "value": "timeout=60"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            }
+          ],
+          "cookie": [],
+          "responseTime": "2026-02-26T20:56:33.287Z",
+          "body": "{\n    \"requestId\": \"a09e2fe2-185e-44c6-995a-511642759106\",\n    \"success\": true,\n    \"message\": \"Successfully deleted note\",\n    \"data\": null\n}"
+        }
+      ]
     }
   ],
   "variable": [
