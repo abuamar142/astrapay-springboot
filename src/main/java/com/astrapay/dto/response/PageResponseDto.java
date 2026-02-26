@@ -21,7 +21,7 @@ public class PageResponseDto<T> {
     private Boolean first;
     private Boolean last;
     
-    public static <T> PageResponse<T> of(
+    public static <T> PageResponseDto<T> of(
             List<T> content,
             Integer page,
             Integer size,
@@ -29,7 +29,7 @@ public class PageResponseDto<T> {
     ) {
         int totalPages = (int) Math.ceil((double) totalElements / size);
         
-        return PageResponse.<T>builder()
+        return PageResponseDto.<T>builder()
                 .content(content)
                 .page(page)
                 .size(size)
