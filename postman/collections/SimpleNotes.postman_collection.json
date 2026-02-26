@@ -1,0 +1,148 @@
+{
+  "info": {
+    "_postman_id": "4bcbc724-8a9e-4807-b4a5-21344520f8dd",
+    "name": "Simple Notes",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Get all notes",
+      "id": "9bbc094f-6568-4644-bad8-a04cd0da61f2",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjQ1LCJpYXQiOjE3MzgwMzg3ODYsImV4cCI6MTczODEyNTE4Nn0.sG0TWXLpGBiRoR_eB1Rwc-W8V4Fc3dsSGhmDAIn93bk"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}notes",
+          "host": [
+            "{{baseUrl}}notes"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get note by id",
+      "id": "13005d35-ba79-4d45-bf42-567eb3a02bbe",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjQ1LCJpYXQiOjE3MzgwMzg3ODYsImV4cCI6MTczODEyNTE4Nn0.sG0TWXLpGBiRoR_eB1Rwc-W8V4Fc3dsSGhmDAIn93bk"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}notes/{{id}}",
+          "host": [
+            "{{baseUrl}}notes"
+          ],
+          "path": [
+            "{{id}}"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Create note",
+      "id": "8f53d0ce-9a00-4320-8fd7-74e03be26c36",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjQ1LCJpYXQiOjE3MzgwMzg3ODYsImV4cCI6MTczODEyNTE4Nn0.sG0TWXLpGBiRoR_eB1Rwc-W8V4Fc3dsSGhmDAIn93bk"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"title\": \"Note 1\",\n    \"content\": \"Description note 1\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}notes",
+          "host": [
+            "{{baseUrl}}notes"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Update note by id",
+      "id": "96e27581-5783-4ed9-8afe-854c22232d4e",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjQ1LCJpYXQiOjE3MzgwMzg3ODYsImV4cCI6MTczODEyNTE4Nn0.sG0TWXLpGBiRoR_eB1Rwc-W8V4Fc3dsSGhmDAIn93bk"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"title\": \"Note 1 Update\",\n    \"content\": \"Description note 1\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}notes/{{id}}",
+          "host": [
+            "{{baseUrl}}notes"
+          ],
+          "path": [
+            "{{id}}"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Delete note by id",
+      "id": "28d99769-348d-467d-9466-843cc029f15c",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjQ1LCJpYXQiOjE3MzgwMzg3ODYsImV4cCI6MTczODEyNTE4Nn0.sG0TWXLpGBiRoR_eB1Rwc-W8V4Fc3dsSGhmDAIn93bk"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}notes/{{id}}",
+          "host": [
+            "{{baseUrl}}notes"
+          ],
+          "path": [
+            "{{id}}"
+          ]
+        }
+      },
+      "response": []
+    }
+  ],
+  "variable": [
+    {
+      "id": "174508f4-455c-45b6-b4a1-67e3fc790a53",
+      "key": "id",
+      "value": ""
+    },
+    {
+      "id": "7c8838aa-054e-424d-9537-99cfb6caff38",
+      "key": "baseUrl",
+      "value": ""
+    }
+  ]
+}
