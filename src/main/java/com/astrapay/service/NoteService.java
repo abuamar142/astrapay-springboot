@@ -3,6 +3,7 @@ package com.astrapay.service;
 import com.astrapay.dto.CreateNoteRequest;
 import com.astrapay.dto.UpdateNoteRequest;
 import com.astrapay.entity.Note;
+import com.astrapay.exception.NoteNotFoundException;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
@@ -20,7 +21,11 @@ public class NoteService {
     }
 
     public Note getNoteById(UUID id) {
-        return notes.stream().filter(note -> note.getId().equals(id)).findFirst().orElse(null);
+        return notes.stream()
+                .filter(note -> note.getDeletedAt() == null)
+                .filter(note -> note.getId().equals(id))
+                .findFirst()
+                .orElseThrow(() -> new NoteNotFoundException(id));
     }
 
     public Note createNote(CreateNoteRequest request) {
@@ -33,21 +38,15 @@ public class NoteService {
 
     public Note updateNote(UUID id, UpdateNoteRequest request) {
         Note existingNote = getNoteById(id);
-        if (existingNote != null) {
-            existingNote.setTitle(request.getTitle());
-            existingNote.setContent(request.getContent());
-            existingNote.setUpdatedAt(new Date());
-            return existingNote;
-        }
-        return null;
+        existingNote.setTitle(request.getTitle());
+        existingNote.setContent(request.getContent());
+        existingNote.setUpdatedAt(new Date());
+        return existingNote;
     }
 
     public boolean softDeleteNote(UUID id) {
         Note existingNote = getNoteById(id);
-        if (existingNote != null) {
-            existingNote.setDeletedAt(new Date());
-            return true;
-        }
-        return false;
+        existingNote.setDeletedAt(new Date());
+        return true;
     }
 }
