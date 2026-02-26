@@ -6,39 +6,78 @@
   },
   "item": [
     {
-      "name": "Get all notes",
+      "name": "Get all notes with pagination",
       "id": "9bbc094f-6568-4644-bad8-a04cd0da61f2",
       "request": {
         "method": "GET",
-        "header": [
-          {
-            "key": "Authorization",
-            "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjQ1LCJpYXQiOjE3MzgwMzg3ODYsImV4cCI6MTczODEyNTE4Nn0.sG0TWXLpGBiRoR_eB1Rwc-W8V4Fc3dsSGhmDAIn93bk"
-          }
-        ],
+        "header": [],
         "url": {
-          "raw": "{{baseUrl}}notes",
+          "raw": "{{baseUrl}}notes?page=0&size=10&search=&sortBy=updatedAt&sortDirection=desc",
           "host": [
             "{{baseUrl}}notes"
+          ],
+          "query": [
+            {
+              "key": "page",
+              "value": "0",
+              "uuid": "4424abed-efb6-4d41-ac1c-05fadd524603"
+            },
+            {
+              "key": "size",
+              "value": "10",
+              "uuid": "eee633e3-45be-431e-b6d6-ba6b92249a53"
+            },
+            {
+              "key": "search",
+              "value": "",
+              "uuid": "24b4b54f-6e94-40c4-a566-4d74856962ef"
+            },
+            {
+              "key": "sortBy",
+              "value": "updatedAt",
+              "uuid": "3c9fa970-a243-4dcc-84b9-e4a84b37f2e5"
+            },
+            {
+              "key": "sortDirection",
+              "value": "desc",
+              "uuid": "1c9331d6-12f2-4db3-8bdf-42d28b5f74da"
+            }
           ]
         }
       },
       "response": [
         {
-          "id": "6c6380f2-ae21-4fdd-b45f-dd0fca72e2ff",
-          "name": "Success get all notes",
+          "id": "ea33ee05-c797-42c8-9541-44a9595e5fee",
+          "name": "Success get all notes with pagination",
           "originalRequest": {
             "method": "GET",
-            "header": [
-              {
-                "key": "Authorization",
-                "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjQ1LCJpYXQiOjE3MzgwMzg3ODYsImV4cCI6MTczODEyNTE4Nn0.sG0TWXLpGBiRoR_eB1Rwc-W8V4Fc3dsSGhmDAIn93bk"
-              }
-            ],
+            "header": [],
             "url": {
-              "raw": "{{baseUrl}}notes",
+              "raw": "{{baseUrl}}notes?page=0&size=10&search=&sortBy=updatedAt&sortDirection=desc",
               "host": [
                 "{{baseUrl}}notes"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "0"
+                },
+                {
+                  "key": "size",
+                  "value": "10"
+                },
+                {
+                  "key": "search",
+                  "value": ""
+                },
+                {
+                  "key": "sortBy",
+                  "value": "updatedAt"
+                },
+                {
+                  "key": "sortDirection",
+                  "value": "desc"
+                }
               ]
             }
           },
@@ -56,7 +95,7 @@
             },
             {
               "key": "Date",
-              "value": "Thu, 26 Feb 2026 21:21:01 GMT"
+              "value": "Thu, 26 Feb 2026 21:56:11 GMT"
             },
             {
               "key": "Keep-Alive",
@@ -68,55 +107,8 @@
             }
           ],
           "cookie": [],
-          "responseTime": "2026-02-26T21:21:35.089Z",
-          "body": "{\n    \"requestId\": \"517842df-45d4-42d6-b24d-06cf450d9af4\",\n    \"success\": true,\n    \"message\": \"Successfully retrieved notes\",\n    \"data\": [\n        {\n            \"id\": \"04c81c28-b3bc-4a3c-8e5d-460ab37573c8\",\n            \"title\": \"Note 1\",\n            \"content\": \"Description note 1\",\n            \"createdAt\": \"2026-02-26T20:46:34.922+00:00\",\n            \"updatedAt\": null\n        }\n    ]\n}"
-        },
-        {
-          "id": "a149644f-e332-4db1-80c1-f3a82ae772ee",
-          "name": "Success, but the result is empty",
-          "originalRequest": {
-            "method": "GET",
-            "header": [
-              {
-                "key": "Authorization",
-                "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjQ1LCJpYXQiOjE3MzgwMzg3ODYsImV4cCI6MTczODEyNTE4Nn0.sG0TWXLpGBiRoR_eB1Rwc-W8V4Fc3dsSGhmDAIn93bk"
-              }
-            ],
-            "url": {
-              "raw": "{{baseUrl}}notes",
-              "host": [
-                "{{baseUrl}}notes"
-              ]
-            }
-          },
-          "status": "OK",
-          "code": 200,
-          "_postman_previewlanguage": "json",
-          "header": [
-            {
-              "key": "Content-Type",
-              "value": "application/json"
-            },
-            {
-              "key": "Transfer-Encoding",
-              "value": "chunked"
-            },
-            {
-              "key": "Date",
-              "value": "Thu, 26 Feb 2026 21:22:28 GMT"
-            },
-            {
-              "key": "Keep-Alive",
-              "value": "timeout=60"
-            },
-            {
-              "key": "Connection",
-              "value": "keep-alive"
-            }
-          ],
-          "cookie": [],
-          "responseTime": "2026-02-26T21:24:07.475Z",
-          "body": "{\n    \"requestId\": \"f362193f-23bb-482f-b4dc-be99d298fdbd\",\n    \"success\": true,\n    \"message\": \"Successfully retrieved notes\",\n    \"data\": []\n}"
+          "responseTime": "2026-02-26T21:56:15.110Z",
+          "body": "{\n    \"requestId\": \"2e7ec830-4afb-49ee-8e41-ac724e9af3e5\",\n    \"success\": true,\n    \"message\": \"Successfully retrieved notes\",\n    \"data\": {\n        \"content\": [\n            {\n                \"id\": \"69afff55-d09b-4178-9e32-1cf221c39ef6\",\n                \"title\": \"Note 2\",\n                \"content\": \"Description note 2\",\n                \"createdAt\": \"2026-02-26T21:55:29.183+00:00\",\n                \"updatedAt\": null\n            },\n            {\n                \"id\": \"8de20ab2-584d-4bb9-b1bf-8a0b6663a1dc\",\n                \"title\": \"Note 1\",\n                \"content\": \"Description note 1\",\n                \"createdAt\": \"2026-02-26T21:55:22.547+00:00\",\n                \"updatedAt\": null\n            }\n        ],\n        \"page\": 0,\n        \"size\": 10,\n        \"totalElements\": 2,\n        \"totalPages\": 1,\n        \"first\": true,\n        \"last\": true\n    }\n}"
         }
       ]
     },
