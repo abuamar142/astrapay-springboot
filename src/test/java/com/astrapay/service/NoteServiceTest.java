@@ -1,0 +1,96 @@
+package com.astrapay.service;
+
+import com.astrapay.configuration.mapper.NoteMapper;
+import com.astrapay.dto.request.CreateNoteRequestDto;
+import com.astrapay.dto.response.NoteResponseDto;
+import com.astrapay.entity.Note;
+import com.astrapay.repository.NoteRepository;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.InjectMocks;
+import org.mockito.Mock;
+import org.mockito.junit.jupiter.MockitoExtension;
+
+import java.util.Date;
+import java.util.UUID;
+
+import static org.junit.jupiter.api.Assertions.*;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.Mockito.*;
+
+@ExtendWith(MockitoExtension.class)
+class NoteServiceTest {
+
+    private static final String TEST_TITLE = "Test Note";
+    private static final String TEST_CONTENT = "Test Content";
+
+    @Mock
+    private NoteRepository noteRepository;
+
+    @Mock
+    private NoteMapper noteMapper;
+
+    @InjectMocks
+    private NoteService noteService;
+
+    private CreateNoteRequestDto requestDto;
+    private Note note;
+    private NoteResponseDto responseDto;
+
+    @BeforeEach
+    void setUp() {
+        // Setup test
+        requestDto = new CreateNoteRequestDto();
+        requestDto.setTitle(TEST_TITLE);
+        requestDto.setContent(TEST_CONTENT);
+
+        note = new Note(TEST_TITLE, TEST_CONTENT);
+        note.setId(UUID.randomUUID());
+        note.setCreatedAt(new Date());
+
+        responseDto = NoteResponseDto.builder()
+                .id(note.getId())
+                .title(note.getTitle())
+                .content(note.getContent())
+                .createdAt(note.getCreatedAt())
+                .build();
+    }
+
+    @Test
+    void shouldReturnNoteResponseDtoWhenCreateNoteWithValidRequest() {
+        // Arrange
+        when(noteRepository.save(any(Note.class))).thenReturn(note);
+        when(noteMapper.toResponse(any(Note.class))).thenReturn(responseDto);
+
+        // Act
+        NoteResponseDto result = noteService.createNote(requestDto);
+
+        // Assert
+        assertNotNull(result, "Result should not be null");
+        assertEquals(TEST_TITLE, result.getTitle(), "Title should match");
+        assertEquals(TEST_CONTENT, result.getContent(), "Content should match");
+        assertNotNull(result.getId(), "ID should not be null");
+        assertNotNull(result.getCreatedAt(), "CreatedAt should not be null");
+
+        // Verify interactions
+        verify(noteRepository, times(1)).save(any(Note.class));
+        verify(noteMapper, times(1)).toResponse(any(Note.class));
+    }
+
+    @Test
+    void shouldCallRepositorySaveWithCorrectDataWhenCreateNote() {
+        // Arrange
+        when(noteRepository.save(any(Note.class))).thenReturn(note);
+        when(noteMapper.toResponse(any(Note.class))).thenReturn(responseDto);
+
+        // Act
+        noteService.createNote(requestDto);
+
+        // Assert
+        verify(noteRepository).save(argThat(savedNote -> 
+            savedNote.getTitle().equals(TEST_TITLE) &&
+            savedNote.getContent().equals(TEST_CONTENT)
+        ));
+    }
+}
