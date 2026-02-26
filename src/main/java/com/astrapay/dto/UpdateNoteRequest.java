@@ -1,9 +1,0 @@
-package com.astrapay.dto;
-
-import lombok.Data;
-
-@Data
-public class UpdateNoteRequest {
-    private String title;
-    private String content;
-}

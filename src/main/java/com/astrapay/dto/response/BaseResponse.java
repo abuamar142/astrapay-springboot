@@ -1,4 +1,4 @@
-package com.astrapay.dto;
+package com.astrapay.dto.response;
 
 import lombok.Getter;
 import lombok.Setter;

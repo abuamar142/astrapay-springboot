@@ -1,21 +1,21 @@
 package com.astrapay.service;
 
-import com.astrapay.dto.CreateNoteRequest;
-import com.astrapay.dto.UpdateNoteRequest;
-import com.astrapay.entity.Note;
+import com.astrapay.dto.request.CreateNoteRequest;
+import com.astrapay.dto.response.NoteResponse;
+import com.astrapay.dto.request.UpdateNoteRequest;
 
 import java.util.List;
 import java.util.UUID;
 
 public interface NoteService {
 
-    List<Note> getAllNotes();
+    List<NoteResponse> getAllNotes();
 
-    Note getNoteById(UUID id);
+    NoteResponse getNoteById(UUID id);
 
-    Note createNote(CreateNoteRequest request);
+    NoteResponse createNote(CreateNoteRequest request);
 
-    Note updateNote(UUID id, UpdateNoteRequest request);
+    NoteResponse updateNote(UUID id, UpdateNoteRequest request);
 
     void softDeleteNote(UUID id);
 }
