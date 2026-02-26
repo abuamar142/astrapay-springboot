@@ -1,15 +1,17 @@
 package com.astrapay.service;
 
 import com.astrapay.dto.request.CreateNoteRequest;
+import com.astrapay.dto.request.NotePaginationRequest;
 import com.astrapay.dto.response.NoteResponse;
 import com.astrapay.dto.request.UpdateNoteRequest;
+import com.astrapay.dto.response.PageResponse;
 
 import java.util.List;
 import java.util.UUID;
 
 public interface NoteService {
 
-    List<NoteResponse> getAllNotes();
+    PageResponse<NoteResponse> getAllNotesWithPagination(NotePaginationRequest request);
 
     NoteResponse getNoteById(UUID id);
 
