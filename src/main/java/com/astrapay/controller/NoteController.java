@@ -1,11 +1,11 @@
 package com.astrapay.controller;
 
-import com.astrapay.dto.response.BaseResponse;
-import com.astrapay.dto.request.CreateNoteRequest;
-import com.astrapay.dto.request.NotePaginationRequest;
-import com.astrapay.dto.response.NoteResponse;
-import com.astrapay.dto.request.UpdateNoteRequest;
-import com.astrapay.dto.response.PageResponse;
+import com.astrapay.dto.response.BaseResponseDto;
+import com.astrapay.dto.request.CreateNoteRequestDto;
+import com.astrapay.dto.request.NotePaginationRequestDto;
+import com.astrapay.dto.response.NoteResponseDto;
+import com.astrapay.dto.request.UpdateNoteRequestDto;
+import com.astrapay.dto.response.PageResponseDto;
 import com.astrapay.service.NoteService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
@@ -30,14 +30,14 @@ public class NoteController {
      * @param sortDirection Sort direction: asc, desc (default: desc)
      */
     @GetMapping
-    public BaseResponse<PageResponse<NoteResponse>> getAllNotesWithPagination(
+    public BaseResponseDto<PageResponseDto<NoteResponseDto>> getAllNotesWithPagination(
             @RequestParam(defaultValue = "0") Integer page,
             @RequestParam(defaultValue = "10") Integer size,
             @RequestParam(required = false) String search,
             @RequestParam(defaultValue = "createdAt") String sortBy,
             @RequestParam(defaultValue = "desc") String sortDirection) {
         
-        NotePaginationRequest paginationRequest = NotePaginationRequest.builder()
+        NotePaginationRequestDto paginationRequest = NotePaginationRequestDto.builder()
                 .page(page)
                 .size(size)
                 .search(search)
@@ -45,34 +45,34 @@ public class NoteController {
                 .sortDirection(sortDirection)
                 .build();
         
-        PageResponse<NoteResponse> response = noteService.getAllNotesWithPagination(paginationRequest);
-        return new BaseResponse<>(true, "Successfully retrieved notes", response);
+        PageResponseDto<NoteResponseDto> response = noteService.getAllNotesWithPagination(paginationRequest);
+        return new BaseResponseDto<>(true, "Successfully retrieved notes", response);
     }
 
     @GetMapping("/{id}")
-    public BaseResponse<NoteResponse> getNoteById(@PathVariable UUID id) {
-        NoteResponse note = noteService.getNoteById(id);
-        return new BaseResponse<>(true, "Successfully retrieved note", note);
+    public BaseResponseDto<NoteResponseDto> getNoteById(@PathVariable UUID id) {
+        NoteResponseDto note = noteService.getNoteById(id);
+        return new BaseResponseDto<>(true, "Successfully retrieved note", note);
     }
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public BaseResponse<NoteResponse> createNote(@Valid @RequestBody CreateNoteRequest request) {
-        NoteResponse note = noteService.createNote(request);
-        return new BaseResponse<>(true, "Successfully created note", note);
+    public BaseResponseDto<NoteResponseDto> createNote(@Valid @RequestBody CreateNoteRequestDto request) {
+        NoteResponseDto note = noteService.createNote(request);
+        return new BaseResponseDto<>(true, "Successfully created note", note);
     }
 
     @PutMapping("/{id}")
-    public BaseResponse<NoteResponse> updateNote(
+    public BaseResponseDto<NoteResponseDto> updateNote(
             @PathVariable UUID id, 
-            @Valid @RequestBody UpdateNoteRequest request) {
-        NoteResponse note = noteService.updateNote(id, request);
-        return new BaseResponse<>(true, "Successfully updated note", note);
+            @Valid @RequestBody UpdateNoteRequestDto request) {
+        NoteResponseDto note = noteService.updateNote(id, request);
+        return new BaseResponseDto<>(true, "Successfully updated note", note);
     }
 
     @DeleteMapping("/{id}")
-    public BaseResponse<Void> softDeleteNote(@PathVariable UUID id) {
+    public BaseResponseDto<Void> softDeleteNote(@PathVariable UUID id) {
         noteService.softDeleteNote(id);
-        return new BaseResponse<>(true, "Successfully deleted note");
+        return new BaseResponseDto<>(true, "Successfully deleted note");
     }
 }

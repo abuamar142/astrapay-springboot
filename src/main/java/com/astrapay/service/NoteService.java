@@ -1,10 +1,10 @@
 package com.astrapay.service;
 
-import com.astrapay.dto.request.CreateNoteRequest;
-import com.astrapay.dto.request.NotePaginationRequest;
-import com.astrapay.dto.response.NoteResponse;
-import com.astrapay.dto.request.UpdateNoteRequest;
-import com.astrapay.dto.response.PageResponse;
+import com.astrapay.dto.request.CreateNoteRequestDto;
+import com.astrapay.dto.request.NotePaginationRequestDto;
+import com.astrapay.dto.response.NoteResponseDto;
+import com.astrapay.dto.request.UpdateNoteRequestDto;
+import com.astrapay.dto.response.PageResponseDto;
 import com.astrapay.entity.Note;
 import com.astrapay.exception.NoteNotFoundException;
 import com.astrapay.mapper.NoteMapper;
@@ -25,7 +25,7 @@ public class NoteService {
     private final NoteRepository noteRepository;
     private final NoteMapper noteMapper;
 
-    public PageResponse<NoteResponse> getAllNotesWithPagination(NotePaginationRequest request) {
+    public PageResponseDto<NoteResponseDto> getAllNotesWithPagination(NotePaginationRequestDto request) {
         List<Note> allNotes = noteRepository.findAll().stream()
                 .filter(note -> note.getDeletedAt() == null)
                 .collect(Collectors.toList());
@@ -55,9 +55,9 @@ public class NoteService {
                 ? allNotes.subList(fromIndex, toIndex)
                 : List.of();
         
-        List<NoteResponse> responseList = noteMapper.toResponseList(pageContent);
+        List<NoteResponseDto> responseList = noteMapper.toResponseList(pageContent);
         
-        return PageResponse.of(responseList, page, size, totalElements);
+        return PageResponseDto.of(responseList, page, size, totalElements);
     }
     
     private Comparator<Note> getComparator(String sortBy, String sortDirection) {
@@ -82,20 +82,20 @@ public class NoteService {
         }
     }
 
-    public NoteResponse getNoteById(UUID id) {
+    public NoteResponseDto getNoteById(UUID id) {
         Note note = noteRepository.findById(id)
                 .filter(note1 -> note1.getDeletedAt() == null)
                 .orElseThrow(() -> new NoteNotFoundException(id));
         return noteMapper.toResponse(note);
     }
 
-    public NoteResponse createNote(CreateNoteRequest request) {
+    public NoteResponseDto createNote(CreateNoteRequestDto request) {
         Note newNote = new Note(request.getTitle(), request.getContent());
         Note savedNote = noteRepository.save(newNote);
         return noteMapper.toResponse(savedNote);
     }
 
-    public NoteResponse updateNote(UUID id, UpdateNoteRequest request) {
+    public NoteResponseDto updateNote(UUID id, UpdateNoteRequestDto request) {
         Note existingNote = noteRepository.findById(id)
                 .filter(note -> note.getDeletedAt() == null)
                 .orElseThrow(() -> new NoteNotFoundException(id));

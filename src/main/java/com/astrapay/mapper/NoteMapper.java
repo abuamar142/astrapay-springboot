@@ -1,6 +1,6 @@
 package com.astrapay.mapper;
 
-import com.astrapay.dto.response.NoteResponse;
+import com.astrapay.dto.response.NoteResponseDto;
 import com.astrapay.entity.Note;
 import org.springframework.stereotype.Component;
 
@@ -10,12 +10,12 @@ import java.util.stream.Collectors;
 @Component
 public class NoteMapper {
     
-    public NoteResponse toResponse(Note note) {
+    public NoteResponseDto toResponse(Note note) {
         if (note == null) {
             return null;
         }
         
-        return NoteResponse.builder()
+        return NoteResponseDto.builder()
                 .id(note.getId())
                 .title(note.getTitle())
                 .content(note.getContent())
@@ -24,7 +24,7 @@ public class NoteMapper {
                 .build();
     }
     
-    public List<NoteResponse> toResponseList(List<Note> notes) {
+    public List<NoteResponseDto> toResponseList(List<Note> notes) {
         if (notes == null) {
             return null;
         }

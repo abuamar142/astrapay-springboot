@@ -12,7 +12,7 @@ import java.util.UUID;
 @Builder
 @NoArgsConstructor
 @AllArgsConstructor
-public class NoteResponse {
+public class NoteResponseDto {
     private UUID id;
     private String title;
     private String content;

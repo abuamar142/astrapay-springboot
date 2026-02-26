@@ -11,7 +11,7 @@ import javax.validation.constraints.Min;
 @Builder
 @NoArgsConstructor
 @AllArgsConstructor
-public class NotePaginationRequest {
+public class NotePaginationRequestDto {
     
     @Min(value = 0, message = "Page must >= 0")
     @Builder.Default

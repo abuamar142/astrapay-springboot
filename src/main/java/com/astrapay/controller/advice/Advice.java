@@ -1,6 +1,6 @@
 package com.astrapay.controller.advice;
 
-import com.astrapay.dto.response.BaseResponse;
+import com.astrapay.dto.response.BaseResponseDto;
 import com.astrapay.exception.NoteNotFoundException;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.HttpStatus;
@@ -19,14 +19,14 @@ public class Advice {
 
     @ExceptionHandler(NoteNotFoundException.class)
     @ResponseStatus(HttpStatus.NOT_FOUND)
-    public BaseResponse<Void> handleNoteNotFound(NoteNotFoundException ex) {
+    public BaseResponseDto<Void> handleNoteNotFound(NoteNotFoundException ex) {
         log.warn("Note not found: {}", ex.getMessage());
-        return new BaseResponse<>(false, ex.getMessage());
+        return new BaseResponseDto<>(false, ex.getMessage());
     }
 
     @ExceptionHandler(MethodArgumentNotValidException.class)
     @ResponseStatus(HttpStatus.BAD_REQUEST)
-    public BaseResponse<Map<String, String>> handleValidationExceptions(
+    public BaseResponseDto<Map<String, String>> handleValidationExceptions(
             MethodArgumentNotValidException ex) {
 
         Map<String, String> errors = new HashMap<>();
@@ -38,15 +38,15 @@ public class Advice {
 
         log.warn("Validation error: {}", errors);
 
-        BaseResponse<Map<String, String>> response = new BaseResponse<>(false, "Validation failed");
+        BaseResponseDto<Map<String, String>> response = new BaseResponseDto<>(false, "Validation failed");
         response.setData(errors);
         return response;
     }
 
     @ExceptionHandler(Exception.class)
     @ResponseStatus(HttpStatus.INTERNAL_SERVER_ERROR)
-    public BaseResponse<Void> handleGenericException(Exception ex) {
+    public BaseResponseDto<Void> handleGenericException(Exception ex) {
         log.error("Unexpected error: {}", ex.getMessage(), ex);
-        return new BaseResponse<>(false, "Internal server error");
+        return new BaseResponseDto<>(false, "Internal server error");
     }
 }

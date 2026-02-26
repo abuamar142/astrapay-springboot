@@ -6,7 +6,7 @@ import javax.validation.constraints.NotBlank;
 import javax.validation.constraints.Size;
 
 @Data
-public class UpdateNoteRequest {
+public class UpdateNoteRequestDto {
     
     @NotBlank(message = "Title tidak boleh kosong")
     @Size(min = 3, max = 100, message = "Title harus antara 3-100 karakter")
