@@ -1,4 +1,4 @@
-package com.astrapay.mapper;
+package com.astrapay.configuration.mapper;
 
 import com.astrapay.dto.response.NoteResponseDto;
 import com.astrapay.entity.Note;

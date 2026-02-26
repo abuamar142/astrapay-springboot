@@ -7,7 +7,7 @@ import com.astrapay.dto.request.UpdateNoteRequestDto;
 import com.astrapay.dto.response.PageResponseDto;
 import com.astrapay.entity.Note;
 import com.astrapay.exception.NoteNotFoundException;
-import com.astrapay.mapper.NoteMapper;
+import com.astrapay.configuration.mapper.NoteMapper;
 import com.astrapay.repository.NoteRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
