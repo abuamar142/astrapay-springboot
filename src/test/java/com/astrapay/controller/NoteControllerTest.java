@@ -2,6 +2,7 @@ package com.astrapay.controller;
 
 import com.astrapay.dto.request.CreateNoteRequestDto;
 import com.astrapay.dto.response.NoteResponseDto;
+import com.astrapay.exception.NoteNotFoundException;
 import com.astrapay.service.NoteService;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.junit.jupiter.api.Test;
@@ -25,6 +26,7 @@ class NoteControllerTest {
     private static final String TEST_TITLE = "Test Note";
     private static final String TEST_CONTENT = "Test Content";
     private static final String NOTES_ENDPOINT = "/notes";
+    private static final String NOTES_BY_ID_ENDPOINT = "/notes/{id}";
     private static final String JSON_PATH_SUCCESS = "$.success";
     private static final String JSON_PATH_MESSAGE = "$.message";
     private static final String JSON_PATH_DATA_ID = "$.data.id";
@@ -119,5 +121,44 @@ class NoteControllerTest {
                 .andExpect(jsonPath(JSON_PATH_SUCCESS).value(false));
 
         verify(noteService, never()).createNote(any(CreateNoteRequestDto.class));
+    }
+
+    @Test
+    void shouldReturn200WhenGetNoteByIdWithValidId() throws Exception {
+        // Arrange
+        UUID noteId = UUID.randomUUID();
+        NoteResponseDto response = NoteResponseDto.builder()
+                .id(noteId)
+                .title(TEST_TITLE)
+                .content(TEST_CONTENT)
+                .createdAt(new Date())
+                .build();
+
+        when(noteService.getNoteById(noteId)).thenReturn(response);
+
+        // Act & Assert
+        mockMvc.perform(get(NOTES_BY_ID_ENDPOINT, noteId))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath(JSON_PATH_SUCCESS).value(true))
+                .andExpect(jsonPath(JSON_PATH_MESSAGE).value("Successfully retrieved note"))
+                .andExpect(jsonPath(JSON_PATH_DATA_ID).value(noteId.toString()))
+                .andExpect(jsonPath(JSON_PATH_DATA_TITLE).value(TEST_TITLE))
+                .andExpect(jsonPath(JSON_PATH_DATA_CONTENT).value(TEST_CONTENT));
+
+        verify(noteService, times(1)).getNoteById(noteId);
+    }
+
+    @Test
+    void shouldReturn404WhenGetNoteByIdWithInvalidId() throws Exception {
+        // Arrange
+        UUID nonExistingId = UUID.randomUUID();
+        when(noteService.getNoteById(nonExistingId)).thenThrow(new NoteNotFoundException(nonExistingId));
+
+        // Act & Assert
+        mockMvc.perform(get(NOTES_BY_ID_ENDPOINT, nonExistingId))
+                .andExpect(status().isNotFound())
+                .andExpect(jsonPath(JSON_PATH_SUCCESS).value(false));
+
+        verify(noteService, times(1)).getNoteById(nonExistingId);
     }
 }
