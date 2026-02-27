@@ -2,6 +2,7 @@ package com.astrapay.service;
 
 import com.astrapay.configuration.mapper.NoteMapper;
 import com.astrapay.dto.request.CreateNoteRequestDto;
+import com.astrapay.dto.request.UpdateNoteRequestDto;
 import com.astrapay.dto.response.NoteResponseDto;
 import com.astrapay.entity.Note;
 import com.astrapay.repository.NoteRepository;
@@ -13,6 +14,7 @@ import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
 import java.util.Date;
+import java.util.Optional;
 import java.util.UUID;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -38,6 +40,10 @@ class NoteServiceTest {
     private Note note;
     private NoteResponseDto responseDto;
 
+    private UpdateNoteRequestDto requestUpdateDto;
+    private Note noteUpdateDto;
+    private NoteResponseDto responseUpdateDto;
+
     @BeforeEach
     void setUp() {
         // Setup test
@@ -54,6 +60,23 @@ class NoteServiceTest {
                 .title(note.getTitle())
                 .content(note.getContent())
                 .createdAt(note.getCreatedAt())
+                .build();
+
+        requestUpdateDto = new UpdateNoteRequestDto();
+        requestUpdateDto.setTitle(TEST_TITLE);
+        requestUpdateDto.setContent(TEST_CONTENT);
+
+        noteUpdateDto = new Note(TEST_TITLE, TEST_CONTENT);
+        noteUpdateDto.setId(note.getId());
+        noteUpdateDto.setCreatedAt(note.getCreatedAt());
+        noteUpdateDto.setUpdatedAt(new Date());
+
+        responseUpdateDto = NoteResponseDto.builder()
+                .id(noteUpdateDto.getId())
+                .title(noteUpdateDto.getTitle())
+                .content(noteUpdateDto.getContent())
+                .createdAt(noteUpdateDto.getCreatedAt())
+                .updatedAt(noteUpdateDto.getUpdatedAt())
                 .build();
     }
 
@@ -92,5 +115,63 @@ class NoteServiceTest {
             savedNote.getTitle().equals(TEST_TITLE) &&
             savedNote.getContent().equals(TEST_CONTENT)
         ));
+    }
+
+    @Test
+    void shouldReturnNoteResponseDtoWithCorrectDataWhenGetNoteById() {
+        // Arrange
+        UUID noteId = note.getId();
+        when(noteRepository.findById(noteId)).thenReturn(Optional.of(note));
+        when(noteMapper.toResponse(any(Note.class))).thenReturn(responseDto);
+
+        // Act
+        NoteResponseDto result = noteService.getNoteById(noteId);
+
+        // Assert
+        assertNotNull(result, "Result should not be null");
+        assertEquals(noteId, result.getId(), "ID should match");
+        assertEquals(TEST_TITLE, result.getTitle(), "Title should match");
+        assertEquals(TEST_CONTENT, result.getContent(), "Content should match");
+        assertNotNull(result.getCreatedAt(), "CreatedAt should not be null");
+
+        // Verify interactions
+        verify(noteRepository, times(1)).findById(noteId);
+        verify(noteMapper, times(1)).toResponse(any(Note.class));
+    }
+
+    @Test
+    void shouldThrowExceptionWhenGetNoteByIdWithNonExistingId() {
+        // Arrange
+        UUID nonExistingId = UUID.randomUUID();
+        when(noteRepository.findById(nonExistingId)).thenReturn(Optional.empty());
+
+        // Act & Assert
+        assertThrows(RuntimeException.class, () -> noteService.getNoteById(nonExistingId), "Should throw RuntimeException for non-existing ID");
+        verify(noteRepository, times(1)).findById(nonExistingId);
+    }
+
+    @Test
+    void shouldReturnNoteResponseDtoWithCorrectDataWhenUpdateNote() {
+        // Arrange
+        UUID noteId = note.getId();
+        when(noteRepository.findById(noteId)).thenReturn(Optional.of(note));
+        when(noteRepository.save(any(Note.class))).thenReturn(noteUpdateDto);
+        when(noteMapper.toResponse(any(Note.class))).thenReturn(responseUpdateDto);
+
+        // Act
+        NoteResponseDto result = noteService.updateNote(noteId, requestUpdateDto);
+
+        // Assert
+        assertNotNull(result, "Result should not be null");
+        assertEquals(noteId, result.getId(), "ID should match");
+        assertEquals(TEST_TITLE, result.getTitle(), "Title should match");
+        assertEquals(TEST_CONTENT, result.getContent(), "Content should match");
+        assertNotNull(result.getCreatedAt(), "CreatedAt should not be null");
+        assertNotNull(result.getUpdatedAt(), "UpdatedAt should not be null");
+
+        // Verify interactions
+        verify(noteRepository, times(1)).findById(noteId);
+        verify(noteRepository, times(1)).save(any(Note.class));
+        verify(noteMapper, times(1)).toResponse(any(Note.class));
     }
 }
