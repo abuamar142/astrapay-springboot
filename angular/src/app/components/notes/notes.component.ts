@@ -109,7 +109,7 @@ export class NotesComponent implements OnInit, OnDestroy {
                 this.isLoading.set(false);
             },
             error: (err) => {
-                this.errorMessage.set(err.error?.message ?? 'Gagal mengambil data notes');
+                this.errorMessage.set(this.extractErrorMessage(err, 'Gagal mengambil data notes'));
                 this.isLoading.set(false);
                 console.error(err);
             }
@@ -145,7 +145,7 @@ export class NotesComponent implements OnInit, OnDestroy {
                 this.clearSuccessMessage();
             },
             error: (err) => {
-                this.errorMessage.set(err.error?.message ?? 'Gagal menambahkan catatan');
+                this.errorMessage.set(this.extractErrorMessage(err, 'Gagal menambahkan catatan'));
                 form?.setSubmitting(false);
                 console.error(err);
             }
@@ -167,7 +167,7 @@ export class NotesComponent implements OnInit, OnDestroy {
                 this.clearSuccessMessage();
             },
             error: (err) => {
-                this.errorMessage.set(err.error?.message ?? 'Gagal memperbarui catatan');
+                this.errorMessage.set(this.extractErrorMessage(err, 'Gagal memperbarui catatan'));
                 console.error(err);
             }
         });
@@ -181,7 +181,7 @@ export class NotesComponent implements OnInit, OnDestroy {
                 this.clearSuccessMessage();
             },
             error: (err) => {
-                this.errorMessage.set(err.error?.message ?? 'Gagal menghapus catatan');
+                this.errorMessage.set(this.extractErrorMessage(err, 'Gagal menghapus catatan'));
                 console.error(err);
             }
         });
@@ -189,5 +189,14 @@ export class NotesComponent implements OnInit, OnDestroy {
 
     private clearSuccessMessage(): void {
         setTimeout(() => this.successMessage.set(''), 3000);
+    }
+
+    private extractErrorMessage(err: any, defaultMessage: string): string {
+        let message = err.error?.message ?? defaultMessage;
+        if (err.error?.data && typeof err.error.data === 'object' && Object.keys(err.error.data).length > 0) {
+            const validationErrors = Object.values(err.error.data).join(', ');
+            message = `${message}: ${validationErrors}`;
+        }
+        return message;
     }
 }
