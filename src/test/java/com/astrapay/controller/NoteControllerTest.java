@@ -246,4 +246,58 @@ class NoteControllerTest {
 
         verify(noteService, times(1)).softDeleteNote(nonExistingId);
     }
+
+    @Test
+    void shouldReturn400WhenUpdateNoteWithBlankTitle() throws Exception {
+        // Arrange
+        UUID noteId = UUID.randomUUID();
+        UpdateNoteRequestDto request = new UpdateNoteRequestDto();
+        request.setTitle("");
+        request.setContent(TEST_CONTENT);
+
+        // Act & Assert
+        mockMvc.perform(put(NOTES_BY_ID_ENDPOINT, noteId)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(request)))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath(JSON_PATH_SUCCESS).value(false));
+
+        verify(noteService, never()).updateNote(any(UUID.class), any(UpdateNoteRequestDto.class));
+    }
+
+    @Test
+    void shouldReturn400WhenUpdateNoteWithTitleTooShort() throws Exception {
+        // Arrange
+        UUID noteId = UUID.randomUUID();
+        UpdateNoteRequestDto request = new UpdateNoteRequestDto();
+        request.setTitle("ab");
+        request.setContent(TEST_CONTENT);
+
+        // Act & Assert
+        mockMvc.perform(put(NOTES_BY_ID_ENDPOINT, noteId)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(request)))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath(JSON_PATH_SUCCESS).value(false));
+
+        verify(noteService, never()).updateNote(any(UUID.class), any(UpdateNoteRequestDto.class));
+    }
+
+    @Test
+    void shouldReturn400WhenUpdateNoteWithBlankContent() throws Exception {
+        // Arrange
+        UUID noteId = UUID.randomUUID();
+        UpdateNoteRequestDto request = new UpdateNoteRequestDto();
+        request.setTitle(UPDATED_TITLE);
+        request.setContent("");
+
+        // Act & Assert
+        mockMvc.perform(put(NOTES_BY_ID_ENDPOINT, noteId)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(request)))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath(JSON_PATH_SUCCESS).value(false));
+
+        verify(noteService, never()).updateNote(any(UUID.class), any(UpdateNoteRequestDto.class));
+    }
 }
