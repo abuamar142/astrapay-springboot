@@ -1,6 +1,7 @@
 package com.astrapay.controller;
 
 import com.astrapay.dto.request.CreateNoteRequestDto;
+import com.astrapay.dto.request.UpdateNoteRequestDto;
 import com.astrapay.dto.response.NoteResponseDto;
 import com.astrapay.exception.NoteNotFoundException;
 import com.astrapay.service.NoteService;
@@ -25,6 +26,8 @@ class NoteControllerTest {
 
     private static final String TEST_TITLE = "Test Note";
     private static final String TEST_CONTENT = "Test Content";
+    private static final String UPDATED_TITLE = "Updated Title";
+    private static final String UPDATED_CONTENT = "Updated Content";
     private static final String NOTES_ENDPOINT = "/notes";
     private static final String NOTES_BY_ID_ENDPOINT = "/notes/{id}";
     private static final String JSON_PATH_SUCCESS = "$.success";
@@ -160,5 +163,58 @@ class NoteControllerTest {
                 .andExpect(jsonPath(JSON_PATH_SUCCESS).value(false));
 
         verify(noteService, times(1)).getNoteById(nonExistingId);
+    }
+
+    @Test
+    void shouldReturn200WhenUpdateNoteWithValidIdAndRequest() throws Exception {
+        // Arrange
+        UUID noteId = UUID.randomUUID();
+        UpdateNoteRequestDto request = new UpdateNoteRequestDto();
+        request.setTitle(UPDATED_TITLE);
+        request.setContent(UPDATED_CONTENT);
+
+        NoteResponseDto response = NoteResponseDto.builder()
+                .id(noteId)
+                .title(UPDATED_TITLE)
+                .content(UPDATED_CONTENT)
+                .createdAt(new Date())
+                .updatedAt(new Date())
+                .build();
+
+        when(noteService.updateNote(eq(noteId), any(UpdateNoteRequestDto.class))).thenReturn(response);
+
+        // Act & Assert
+        mockMvc.perform(put(NOTES_BY_ID_ENDPOINT, noteId)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(request)))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath(JSON_PATH_SUCCESS).value(true))
+                .andExpect(jsonPath(JSON_PATH_MESSAGE).value("Successfully updated note"))
+                .andExpect(jsonPath(JSON_PATH_DATA_ID).value(noteId.toString()))
+                .andExpect(jsonPath(JSON_PATH_DATA_TITLE).value(UPDATED_TITLE))
+                .andExpect(jsonPath(JSON_PATH_DATA_CONTENT).value(UPDATED_CONTENT));
+
+        verify(noteService, times(1)).updateNote(eq(noteId), any(UpdateNoteRequestDto.class));
+    }
+
+    @Test
+    void shouldReturn404WhenUpdateNoteWithInvalidId() throws Exception {
+        // Arrange
+        UUID nonExistingId = UUID.randomUUID();
+        UpdateNoteRequestDto request = new UpdateNoteRequestDto();
+        request.setTitle(UPDATED_TITLE);
+        request.setContent(UPDATED_CONTENT);
+
+        when(noteService.updateNote(eq(nonExistingId), any(UpdateNoteRequestDto.class)))
+                .thenThrow(new NoteNotFoundException(nonExistingId));
+
+        // Act & Assert
+        mockMvc.perform(put(NOTES_BY_ID_ENDPOINT, nonExistingId)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(request)))
+                .andExpect(status().isNotFound())
+                .andExpect(jsonPath(JSON_PATH_SUCCESS).value(false));
+
+        verify(noteService, times(1)).updateNote(eq(nonExistingId), any(UpdateNoteRequestDto.class));
     }
 }
