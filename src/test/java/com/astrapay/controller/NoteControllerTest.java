@@ -217,4 +217,33 @@ class NoteControllerTest {
 
         verify(noteService, times(1)).updateNote(eq(nonExistingId), any(UpdateNoteRequestDto.class));
     }
+
+    @Test
+    void shouldReturn200WhenDeleteNoteWithValidId() throws Exception {
+        // Arrange
+        UUID noteId = UUID.randomUUID();
+        doNothing().when(noteService).softDeleteNote(noteId);
+
+        // Act & Assert
+        mockMvc.perform(delete(NOTES_BY_ID_ENDPOINT, noteId))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath(JSON_PATH_SUCCESS).value(true))
+                .andExpect(jsonPath(JSON_PATH_MESSAGE).value("Successfully deleted note"));
+
+        verify(noteService, times(1)).softDeleteNote(noteId);
+    }
+
+    @Test
+    void shouldReturn404WhenDeleteNoteWithInvalidId() throws Exception {
+        // Arrange
+        UUID nonExistingId = UUID.randomUUID();
+        doThrow(new NoteNotFoundException(nonExistingId)).when(noteService).softDeleteNote(nonExistingId);
+
+        // Act & Assert
+        mockMvc.perform(delete(NOTES_BY_ID_ENDPOINT, nonExistingId))
+                .andExpect(status().isNotFound())
+                .andExpect(jsonPath(JSON_PATH_SUCCESS).value(false));
+
+        verify(noteService, times(1)).softDeleteNote(nonExistingId);
+    }
 }
