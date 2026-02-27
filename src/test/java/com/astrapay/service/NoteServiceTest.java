@@ -27,6 +27,18 @@ class NoteServiceTest {
 
     private static final String TEST_TITLE = "Test Note";
     private static final String TEST_CONTENT = "Test Content";
+    private static final String SORT_BY_CREATED_AT = "createdAt";
+    
+    // Assertion messages
+    private static final String MSG_RESULT_NOT_NULL = "Result should not be null";
+    private static final String MSG_TITLE_MATCH = "Title should match";
+    private static final String MSG_CONTENT_MATCH = "Content should match";
+    private static final String MSG_ID_NOT_NULL = "ID should not be null";
+    private static final String MSG_ID_MATCH = "ID should match";
+    private static final String MSG_CREATED_AT_NOT_NULL = "CreatedAt should not be null";
+    private static final String MSG_UPDATED_AT_NOT_NULL = "UpdatedAt should not be null";
+    private static final String MSG_THROW_EXCEPTION_NON_EXISTING = "Should throw exception for non-existing ID";
+    private static final String MSG_AT_LEAST_2_ITEMS = "Should have at least 2 items";
 
     @Mock
     private NoteRepository noteRepository;
@@ -91,11 +103,11 @@ class NoteServiceTest {
         NoteResponseDto result = noteService.createNote(requestDto);
 
         // Assert
-        assertNotNull(result, "Result should not be null");
-        assertEquals(TEST_TITLE, result.getTitle(), "Title should match");
-        assertEquals(TEST_CONTENT, result.getContent(), "Content should match");
-        assertNotNull(result.getId(), "ID should not be null");
-        assertNotNull(result.getCreatedAt(), "CreatedAt should not be null");
+        assertNotNull(result, MSG_RESULT_NOT_NULL);
+        assertEquals(TEST_TITLE, result.getTitle(), MSG_TITLE_MATCH);
+        assertEquals(TEST_CONTENT, result.getContent(), MSG_CONTENT_MATCH);
+        assertNotNull(result.getId(), MSG_ID_NOT_NULL);
+        assertNotNull(result.getCreatedAt(), MSG_CREATED_AT_NOT_NULL);
 
         // Verify interactions
         verify(noteRepository, times(1)).save(any(Note.class));
@@ -129,11 +141,11 @@ class NoteServiceTest {
         NoteResponseDto result = noteService.getNoteById(noteId);
 
         // Assert
-        assertNotNull(result, "Result should not be null");
-        assertEquals(noteId, result.getId(), "ID should match");
-        assertEquals(TEST_TITLE, result.getTitle(), "Title should match");
-        assertEquals(TEST_CONTENT, result.getContent(), "Content should match");
-        assertNotNull(result.getCreatedAt(), "CreatedAt should not be null");
+        assertNotNull(result, MSG_RESULT_NOT_NULL);
+        assertEquals(noteId, result.getId(), MSG_ID_MATCH);
+        assertEquals(TEST_TITLE, result.getTitle(), MSG_TITLE_MATCH);
+        assertEquals(TEST_CONTENT, result.getContent(), MSG_CONTENT_MATCH);
+        assertNotNull(result.getCreatedAt(), MSG_CREATED_AT_NOT_NULL);
 
         // Verify interactions
         verify(noteRepository, times(1)).findById(noteId);
@@ -147,7 +159,7 @@ class NoteServiceTest {
         when(noteRepository.findById(nonExistingId)).thenReturn(Optional.empty());
 
         // Act & Assert
-        assertThrows(RuntimeException.class, () -> noteService.getNoteById(nonExistingId), "Should throw RuntimeException for non-existing ID");
+        assertThrows(RuntimeException.class, () -> noteService.getNoteById(nonExistingId), MSG_THROW_EXCEPTION_NON_EXISTING);
         verify(noteRepository, times(1)).findById(nonExistingId);
     }
 
@@ -163,12 +175,12 @@ class NoteServiceTest {
         NoteResponseDto result = noteService.updateNote(noteId, requestUpdateDto);
 
         // Assert
-        assertNotNull(result, "Result should not be null");
-        assertEquals(noteId, result.getId(), "ID should match");
-        assertEquals(TEST_TITLE, result.getTitle(), "Title should match");
-        assertEquals(TEST_CONTENT, result.getContent(), "Content should match");
-        assertNotNull(result.getCreatedAt(), "CreatedAt should not be null");
-        assertNotNull(result.getUpdatedAt(), "UpdatedAt should not be null");
+        assertNotNull(result, MSG_RESULT_NOT_NULL);
+        assertEquals(noteId, result.getId(), MSG_ID_MATCH);
+        assertEquals(TEST_TITLE, result.getTitle(), MSG_TITLE_MATCH);
+        assertEquals(TEST_CONTENT, result.getContent(), MSG_CONTENT_MATCH);
+        assertNotNull(result.getCreatedAt(), MSG_CREATED_AT_NOT_NULL);
+        assertNotNull(result.getUpdatedAt(), MSG_UPDATED_AT_NOT_NULL);
 
         // Verify interactions
         verify(noteRepository, times(1)).findById(noteId);
@@ -203,7 +215,7 @@ class NoteServiceTest {
         // Act & Assert
         assertThrows(RuntimeException.class, () -> 
             noteService.softDeleteNote(nonExistingId), 
-            "Should throw exception for non-existing ID"
+            MSG_THROW_EXCEPTION_NON_EXISTING
         );
         verify(noteRepository, times(1)).findById(nonExistingId);
         verify(noteRepository, never()).save(any(Note.class));
@@ -216,7 +228,7 @@ class NoteServiceTest {
         NotePaginationRequestDto request = new NotePaginationRequestDto();
         request.setPage(0);
         request.setSize(3);
-        request.setSortBy("createdAt");
+        request.setSortBy(SORT_BY_CREATED_AT);
         request.setSortDirection("desc");
         
         when(noteRepository.findAll()).thenReturn(notes);
@@ -235,7 +247,7 @@ class NoteServiceTest {
         PageResponseDto<NoteResponseDto> result = noteService.getAllNotesWithPagination(request);
 
         // Assert
-        assertNotNull(result, "Result should not be null");
+        assertNotNull(result, MSG_RESULT_NOT_NULL);
         assertEquals(3, result.getContent().size(), "Should return 3 items");
         assertEquals(5, result.getTotalElements(), "Total elements should be 5");
         assertEquals(0, result.getPage(), "Page should be 0");
@@ -253,7 +265,7 @@ class NoteServiceTest {
         request.setPage(0);
         request.setSize(10);
         request.setSearch("Important");
-        request.setSortBy("createdAt");
+        request.setSortBy(SORT_BY_CREATED_AT);
         request.setSortDirection("desc");
         
         List<Note> filteredNotes = notes.stream()
@@ -276,7 +288,7 @@ class NoteServiceTest {
         PageResponseDto<NoteResponseDto> result = noteService.getAllNotesWithPagination(request);
 
         // Assert
-        assertNotNull(result, "Result should not be null");
+        assertNotNull(result, MSG_RESULT_NOT_NULL);
         assertEquals(2, result.getTotalElements(), "Should have 2 filtered results");
         
         verify(noteRepository, times(1)).findAll();
@@ -290,7 +302,7 @@ class NoteServiceTest {
         NotePaginationRequestDto request = new NotePaginationRequestDto();
         request.setPage(0);
         request.setSize(10);
-        request.setSortBy("createdAt");
+        request.setSortBy(SORT_BY_CREATED_AT);
         request.setSortDirection("asc");
         
         when(noteRepository.findAll()).thenReturn(notes);
@@ -310,9 +322,9 @@ class NoteServiceTest {
         PageResponseDto<NoteResponseDto> result = noteService.getAllNotesWithPagination(request);
 
         // Assert
-        assertNotNull(result, "Result should not be null");
+        assertNotNull(result, MSG_RESULT_NOT_NULL);
         List<NoteResponseDto> content = result.getContent();
-        assertTrue(content.size() >= 2, "Should have at least 2 items");
+        assertTrue(content.size() >= 2, MSG_AT_LEAST_2_ITEMS);
         
         // Verify ascending order
         for (int i = 0; i < content.size() - 1; i++) {
@@ -333,7 +345,7 @@ class NoteServiceTest {
         NotePaginationRequestDto request = new NotePaginationRequestDto();
         request.setPage(0);
         request.setSize(10);
-        request.setSortBy("createdAt");
+        request.setSortBy(SORT_BY_CREATED_AT);
         request.setSortDirection("desc");
         
         when(noteRepository.findAll()).thenReturn(notes);
@@ -353,9 +365,9 @@ class NoteServiceTest {
         PageResponseDto<NoteResponseDto> result = noteService.getAllNotesWithPagination(request);
 
         // Assert
-        assertNotNull(result, "Result should not be null");
+        assertNotNull(result, MSG_RESULT_NOT_NULL);
         List<NoteResponseDto> content = result.getContent();
-        assertTrue(content.size() >= 2, "Should have at least 2 items");
+        assertTrue(content.size() >= 2, MSG_AT_LEAST_2_ITEMS);
         
         // Verify descending order
         for (int i = 0; i < content.size() - 1; i++) {
