@@ -283,6 +283,92 @@ class NoteServiceTest {
         verify(noteMapper, times(1)).toResponseList(any());
     }
 
+    @Test
+    void shouldReturnNotesInAscendingOrderWhenSortDirectionIsAsc() {
+        // Arrange
+        List<Note> notes = createTestNotesWithDifferentDates();
+        NotePaginationRequestDto request = new NotePaginationRequestDto();
+        request.setPage(0);
+        request.setSize(10);
+        request.setSortBy("createdAt");
+        request.setSortDirection("asc");
+        
+        when(noteRepository.findAll()).thenReturn(notes);
+        when(noteMapper.toResponseList(any())).thenAnswer(invocation -> {
+            List<Note> sortedNotes = invocation.getArgument(0);
+            return sortedNotes.stream()
+                .map(n -> NoteResponseDto.builder()
+                    .id(n.getId())
+                    .title(n.getTitle())
+                    .content(n.getContent())
+                    .createdAt(n.getCreatedAt())
+                    .build())
+                .collect(Collectors.toList());
+        });
+
+        // Act
+        PageResponseDto<NoteResponseDto> result = noteService.getAllNotesWithPagination(request);
+
+        // Assert
+        assertNotNull(result, "Result should not be null");
+        List<NoteResponseDto> content = result.getContent();
+        assertTrue(content.size() >= 2, "Should have at least 2 items");
+        
+        // Verify ascending order
+        for (int i = 0; i < content.size() - 1; i++) {
+            assertTrue(
+                content.get(i).getCreatedAt().compareTo(content.get(i + 1).getCreatedAt()) <= 0,
+                "Notes should be in ascending order by createdAt"
+            );
+        }
+        
+        verify(noteRepository, times(1)).findAll();
+        verify(noteMapper, times(1)).toResponseList(any());
+    }
+
+    @Test
+    void shouldReturnNotesInDescendingOrderWhenSortDirectionIsDesc() {
+        // Arrange
+        List<Note> notes = createTestNotesWithDifferentDates();
+        NotePaginationRequestDto request = new NotePaginationRequestDto();
+        request.setPage(0);
+        request.setSize(10);
+        request.setSortBy("createdAt");
+        request.setSortDirection("desc");
+        
+        when(noteRepository.findAll()).thenReturn(notes);
+        when(noteMapper.toResponseList(any())).thenAnswer(invocation -> {
+            List<Note> sortedNotes = invocation.getArgument(0);
+            return sortedNotes.stream()
+                .map(n -> NoteResponseDto.builder()
+                    .id(n.getId())
+                    .title(n.getTitle())
+                    .content(n.getContent())
+                    .createdAt(n.getCreatedAt())
+                    .build())
+                .collect(Collectors.toList());
+        });
+
+        // Act
+        PageResponseDto<NoteResponseDto> result = noteService.getAllNotesWithPagination(request);
+
+        // Assert
+        assertNotNull(result, "Result should not be null");
+        List<NoteResponseDto> content = result.getContent();
+        assertTrue(content.size() >= 2, "Should have at least 2 items");
+        
+        // Verify descending order
+        for (int i = 0; i < content.size() - 1; i++) {
+            assertTrue(
+                content.get(i).getCreatedAt().compareTo(content.get(i + 1).getCreatedAt()) >= 0,
+                "Notes should be in descending order by createdAt"
+            );
+        }
+        
+        verify(noteRepository, times(1)).findAll();
+        verify(noteMapper, times(1)).toResponseList(any());
+    }
+
     // Helper methods for creating test data
     private List<Note> createTestNotes() {
         List<Note> notes = new ArrayList<>();
@@ -311,6 +397,28 @@ class NoteServiceTest {
         Note n3 = new Note("Very Important Meeting", "Urgent");
         n3.setId(UUID.randomUUID());
         n3.setCreatedAt(new Date());
+        notes.add(n3);
+        
+        return notes;
+    }
+
+    private List<Note> createTestNotesWithDifferentDates() {
+        List<Note> notes = new ArrayList<>();
+        long now = System.currentTimeMillis();
+        
+        Note n1 = new Note("Old Note", "Content 1");
+        n1.setId(UUID.randomUUID());
+        n1.setCreatedAt(new Date(now - 3000));
+        notes.add(n1);
+        
+        Note n2 = new Note("Recent Note", "Content 2");
+        n2.setId(UUID.randomUUID());
+        n2.setCreatedAt(new Date(now - 1000));
+        notes.add(n2);
+        
+        Note n3 = new Note("Newest Note", "Content 3");
+        n3.setId(UUID.randomUUID());
+        n3.setCreatedAt(new Date(now));
         notes.add(n3);
         
         return notes;
