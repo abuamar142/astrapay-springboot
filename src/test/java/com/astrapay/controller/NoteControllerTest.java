@@ -69,4 +69,21 @@ class NoteControllerTest {
 
         verify(noteService, times(1)).createNote(any(CreateNoteRequestDto.class));
     }
+
+    @Test
+    void shouldReturn400WhenCreateNoteWithBlankTitle() throws Exception {
+        // Arrange
+        CreateNoteRequestDto request = new CreateNoteRequestDto();
+        request.setTitle("");
+        request.setContent(TEST_CONTENT);
+
+        // Act & Assert
+        mockMvc.perform(post(NOTES_ENDPOINT)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(request)))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath(JSON_PATH_SUCCESS).value(false));
+
+        verify(noteService, never()).createNote(any(CreateNoteRequestDto.class));
+    }
 }
