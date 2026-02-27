@@ -1,59 +1,66 @@
-# Angular
+# Simple Notes (Frontend)
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.2.0.
+Project ini adalah antarmuka web (frontend) untuk aplikasi Simple Notes, dibangun menggunakan Angular. Aplikasi ini terpadu dengan backend untuk mengelola catatan secara sederhana.
 
-## Development server
+## Cara Menjalankan Project
 
-To start a local development server, run:
-
-```bash
-ng serve
-```
-
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
-
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+Pastikan Anda sudah menginstal dependensi yang dibutuhkan, kemudian jalankan development server:
 
 ```bash
-ng generate component component-name
+yarn install
+yarn dev
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+Aplikasi akan berjalan di `http://localhost:4200/`.
 
-```bash
-ng generate --help
-```
+---
 
-## Building
+## Fitur-Fitur
 
-To build the project run:
+Berikut adalah fitur-fitur yang tersedia di aplikasi Simple Notes:
 
-```bash
-ng build
-```
+### 1. Tampilan Empty State
+Menampilkan pesan informatif ketika belum ada catatan yang dibuat.
+![Empty State](images/empty.png)
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+### 2. Error Validation
+Validasi form yang menampilkan pesan error (seperti title atau konten kosong/terlalu pendek).
+![Error Validation](images/error-validation.png)
 
-## Running unit tests
+### 3. Sukses Create Note
+Menampilkan notifikasi sukses saat catatan baru berhasil ditambahkan.
+![Success Create Note](images/success-create-note.png)
 
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+### 4. Menampilkan 6 Catatan (Ascending & Descending)
+Daftar catatan ditampilkan dalam bentuk grid, yang dapat diurutkan menurut tanggal dibuat dan tanggal diubah secara ascending (terlama) maupun descending (terbaru).
+**Ascending:**
+![6 Notes Ascending](images/6-notes-asc.png)
+**Descending:**
+![6 Notes Descending](images/6-notes-desc.png)
 
-```bash
-ng test
-```
+### 5. Pencarian Catatan (Search)
+Fitur untuk mencari catatan berdasarkan kata kunci tertentu.
+![Search Note](images/search.png)
 
-## Running end-to-end tests
+### 6. Pagination
+Mendukung navigasi halaman jika daftar catatan melebihi batas per halaman.
+**Halaman 1:**
+![Pagination Page 1](images/pagination-1.png)
+**Halaman 2:**
+![Pagination Page 2](images/pagination-2.png)
 
-For end-to-end (e2e) testing, run:
+### 7. Edit Catatan
+Form modal (atau in-line) untuk mengubah isi catatan yang sudah ada.
+![Edit Note](images/edit-note.png)
 
-```bash
-ng e2e
-```
+### 8. Sukses Edit Catatan
+Notifikasi yang muncul ketika perubahan catatan telah berhasil disimpan.
+![Success Edit Note](images/success-edit-note.png)
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+### 9. Hapus Catatan
+Konfirmasi atau tombol untuk menghapus catatan yang tidak lagi diperlukan.
+![Delete Note](images/delete-note.png)
 
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+### 10. Sukses Hapus Catatan
+Notifikasi yang muncul ketika catatan berhasil dihapus.
+![Success Delete Note](images/success-delete-note.png)
