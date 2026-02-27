@@ -2,8 +2,10 @@ package com.astrapay.service;
 
 import com.astrapay.configuration.mapper.NoteMapper;
 import com.astrapay.dto.request.CreateNoteRequestDto;
+import com.astrapay.dto.request.NotePaginationRequestDto;
 import com.astrapay.dto.request.UpdateNoteRequestDto;
 import com.astrapay.dto.response.NoteResponseDto;
+import com.astrapay.dto.response.PageResponseDto;
 import com.astrapay.entity.Note;
 import com.astrapay.repository.NoteRepository;
 import org.junit.jupiter.api.BeforeEach;
@@ -13,9 +15,8 @@ import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
-import java.util.Date;
-import java.util.Optional;
-import java.util.UUID;
+import java.util.*;
+import java.util.stream.Collectors;
 
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.ArgumentMatchers.any;
@@ -206,5 +207,112 @@ class NoteServiceTest {
         );
         verify(noteRepository, times(1)).findById(nonExistingId);
         verify(noteRepository, never()).save(any(Note.class));
+    }
+
+    @Test
+    void shouldReturnPaginatedNotesWhenGetAllNotesWithoutSearchAndSort() {
+        // Arrange
+        List<Note> notes = createTestNotes();
+        NotePaginationRequestDto request = new NotePaginationRequestDto();
+        request.setPage(0);
+        request.setSize(3);
+        request.setSortBy("createdAt");
+        request.setSortDirection("desc");
+        
+        when(noteRepository.findAll()).thenReturn(notes);
+        when(noteMapper.toResponseList(any())).thenReturn(
+            notes.subList(0, 3).stream()
+                .map(n -> NoteResponseDto.builder()
+                    .id(n.getId())
+                    .title(n.getTitle())
+                    .content(n.getContent())
+                    .createdAt(n.getCreatedAt())
+                    .build())
+                .collect(Collectors.toList())
+        );
+
+        // Act
+        PageResponseDto<NoteResponseDto> result = noteService.getAllNotesWithPagination(request);
+
+        // Assert
+        assertNotNull(result, "Result should not be null");
+        assertEquals(3, result.getContent().size(), "Should return 3 items");
+        assertEquals(5, result.getTotalElements(), "Total elements should be 5");
+        assertEquals(0, result.getPage(), "Page should be 0");
+        assertEquals(3, result.getSize(), "Size should be 3");
+        
+        verify(noteRepository, times(1)).findAll();
+        verify(noteMapper, times(1)).toResponseList(any());
+    }
+
+    @Test
+    void shouldReturnFilteredNotesWhenGetAllNotesWithSearchKeyword() {
+        // Arrange
+        List<Note> notes = createTestNotesWithDifferentTitles();
+        NotePaginationRequestDto request = new NotePaginationRequestDto();
+        request.setPage(0);
+        request.setSize(10);
+        request.setSearch("Important");
+        request.setSortBy("createdAt");
+        request.setSortDirection("desc");
+        
+        List<Note> filteredNotes = notes.stream()
+            .filter(n -> n.getTitle().toLowerCase().contains("important"))
+            .collect(Collectors.toList());
+        
+        when(noteRepository.findAll()).thenReturn(notes);
+        when(noteMapper.toResponseList(any())).thenReturn(
+            filteredNotes.stream()
+                .map(n -> NoteResponseDto.builder()
+                    .id(n.getId())
+                    .title(n.getTitle())
+                    .content(n.getContent())
+                    .createdAt(n.getCreatedAt())
+                    .build())
+                .collect(Collectors.toList())
+        );
+
+        // Act
+        PageResponseDto<NoteResponseDto> result = noteService.getAllNotesWithPagination(request);
+
+        // Assert
+        assertNotNull(result, "Result should not be null");
+        assertEquals(2, result.getTotalElements(), "Should have 2 filtered results");
+        
+        verify(noteRepository, times(1)).findAll();
+        verify(noteMapper, times(1)).toResponseList(any());
+    }
+
+    // Helper methods for creating test data
+    private List<Note> createTestNotes() {
+        List<Note> notes = new ArrayList<>();
+        for (int i = 0; i < 5; i++) {
+            Note n = new Note("Test Note " + i, "Content " + i);
+            n.setId(UUID.randomUUID());
+            n.setCreatedAt(new Date(System.currentTimeMillis() - (5 - i) * 1000));
+            notes.add(n);
+        }
+        return notes;
+    }
+
+    private List<Note> createTestNotesWithDifferentTitles() {
+        List<Note> notes = new ArrayList<>();
+        
+        Note n1 = new Note("Important Task", "Do this first");
+        n1.setId(UUID.randomUUID());
+        n1.setCreatedAt(new Date());
+        notes.add(n1);
+        
+        Note n2 = new Note("Regular Note", "Normal content");
+        n2.setId(UUID.randomUUID());
+        n2.setCreatedAt(new Date());
+        notes.add(n2);
+        
+        Note n3 = new Note("Very Important Meeting", "Urgent");
+        n3.setId(UUID.randomUUID());
+        n3.setCreatedAt(new Date());
+        notes.add(n3);
+        
+        return notes;
     }
 }
