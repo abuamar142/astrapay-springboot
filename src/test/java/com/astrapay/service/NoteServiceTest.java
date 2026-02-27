@@ -176,17 +176,35 @@ class NoteServiceTest {
     }
 
     @Test
-    void shouldReturnNoteResponseDtoWithCorrectDataWhenSoftDeleteNote() {
+    void shouldMarkNoteAsDeletedWhenSoftDeleteWithValidId() {
         // Arrange
         UUID noteId = note.getId();
         when(noteRepository.findById(noteId)).thenReturn(Optional.of(note));
+        when(noteRepository.save(any(Note.class))).thenReturn(note);
 
         // Act
         noteService.softDeleteNote(noteId);
 
         // Assert
-        assertNotNull(note.getDeletedAt(), "DeletedAt should not be null after soft delete");
         verify(noteRepository, times(1)).findById(noteId);
-        verify(noteRepository, times(1)).save(any(Note.class));
+        verify(noteRepository).save(argThat(savedNote -> 
+            savedNote.getId().equals(noteId) &&
+            savedNote.getDeletedAt() != null
+        ));
+    }
+
+    @Test
+    void shouldThrowNotFoundExceptionWhenSoftDeleteWithInvalidId() {
+        // Arrange
+        UUID nonExistingId = UUID.randomUUID();
+        when(noteRepository.findById(nonExistingId)).thenReturn(Optional.empty());
+
+        // Act & Assert
+        assertThrows(RuntimeException.class, () -> 
+            noteService.softDeleteNote(nonExistingId), 
+            "Should throw exception for non-existing ID"
+        );
+        verify(noteRepository, times(1)).findById(nonExistingId);
+        verify(noteRepository, never()).save(any(Note.class));
     }
 }
