@@ -174,4 +174,19 @@ class NoteServiceTest {
         verify(noteRepository, times(1)).save(any(Note.class));
         verify(noteMapper, times(1)).toResponse(any(Note.class));
     }
+
+    @Test
+    void shouldReturnNoteResponseDtoWithCorrectDataWhenSoftDeleteNote() {
+        // Arrange
+        UUID noteId = note.getId();
+        when(noteRepository.findById(noteId)).thenReturn(Optional.of(note));
+
+        // Act
+        noteService.softDeleteNote(noteId);
+
+        // Assert
+        assertNotNull(note.getDeletedAt(), "DeletedAt should not be null after soft delete");
+        verify(noteRepository, times(1)).findById(noteId);
+        verify(noteRepository, times(1)).save(any(Note.class));
+    }
 }
