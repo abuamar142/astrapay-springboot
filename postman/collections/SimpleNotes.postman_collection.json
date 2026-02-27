@@ -135,6 +135,56 @@
       },
       "response": [
         {
+          "id": "ec2b18e7-f1ff-426b-870d-1d1157f5efbc",
+          "name": "Success get note by id",
+          "originalRequest": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjQ1LCJpYXQiOjE3MzgwMzg3ODYsImV4cCI6MTczODEyNTE4Nn0.sG0TWXLpGBiRoR_eB1Rwc-W8V4Fc3dsSGhmDAIn93bk"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}notes/{{id}}",
+              "host": [
+                "{{baseUrl}}notes"
+              ],
+              "path": [
+                "{{id}}"
+              ]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "Transfer-Encoding",
+              "value": "chunked"
+            },
+            {
+              "key": "Date",
+              "value": "Fri, 27 Feb 2026 06:40:22 GMT"
+            },
+            {
+              "key": "Keep-Alive",
+              "value": "timeout=60"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            }
+          ],
+          "cookie": [],
+          "responseTime": "2026-02-27T06:40:26.221Z",
+          "body": "{\n    \"requestId\": \"88503621-e7e7-4cde-aee9-5f6fd315498e\",\n    \"success\": true,\n    \"message\": \"Successfully retrieved note\",\n    \"data\": {\n        \"id\": \"abd1666e-a415-46a5-a114-baa089f62c2e\",\n        \"title\": \"Note 1\",\n        \"content\": \"Description note 1\",\n        \"createdAt\": \"2026-02-27T06:39:45.063+00:00\",\n        \"updatedAt\": null\n    }\n}"
+        },
+        {
           "id": "388d1dce-a02a-4736-9bd8-7c5fada381c6",
           "name": "Error not found note with given id",
           "originalRequest": {
