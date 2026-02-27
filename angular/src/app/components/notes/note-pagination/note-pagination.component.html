@@ -1,0 +1,19 @@
+<div class="flex items-center justify-center gap-2 mt-6">
+  <button
+    (click)="previousPage()"
+    [disabled]="isFirst()"
+    class="px-3 py-1.5 text-sm border border-gray-300 rounded-lg bg-white text-gray-700 hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed transition"
+  >
+    ← Sebelumnya
+  </button>
+  <span class="text-sm text-gray-600 px-3">
+    Halaman {{ displayPage() }} dari {{ totalPages() }}
+  </span>
+  <button
+    (click)="nextPage()"
+    [disabled]="isLast()"
+    class="px-3 py-1.5 text-sm border border-gray-300 rounded-lg bg-white text-gray-700 hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed transition"
+  >
+    Selanjutnya →
+  </button>
+</div>
